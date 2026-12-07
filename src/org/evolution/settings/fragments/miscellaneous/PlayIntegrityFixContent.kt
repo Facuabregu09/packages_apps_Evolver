@@ -192,6 +192,7 @@ internal fun PlayIntegrityFixContent(state: PifUiState, actions: PifActions) {
                     ),
                 )
 
+                val pifContext = androidx.compose.ui.platform.LocalContext.current
                 ExpressiveGroup(
                     title = stringResource(R.string.pif_active_config),
                     collapsible = true,
@@ -202,7 +203,7 @@ internal fun PlayIntegrityFixContent(state: PifUiState, actions: PifActions) {
                         val days = state.daysLeft
                         val patch = config["SECURITY_PATCH"].orEmpty()
                         val patchSummary = state.patchAgeDays?.let {
-                            stringResource(R.string.pif_patch_age, patch, it)
+                            pifContext.getString(R.string.pif_patch_age, patch, it)
                         } ?: patch
                         val summary = listOfNotNull(state.release, patchSummary.ifEmpty { null })
                             .joinToString(" \u00b7 ")
